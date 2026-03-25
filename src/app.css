@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+	--color-app-dark: #0d1117;
+	--color-app-dark-elevated: #161b22;
+	--color-app-dark-border: #30363d;
+	--color-app-dark-text: #e6edf3;
+	--color-app-light: #f8fafc;
+	--color-app-light-text: #0f172a;
+}
+
+:root {
+	font-family: var(--font-sans);
+	color: var(--color-app-light-text);
+	background: radial-gradient(120% 120% at 100% 0%, #dbeafe 0%, #f8fafc 48%, #eef2ff 100%);
+}
+
+.dark {
+	color: var(--color-app-dark-text);
+	background:
+		radial-gradient(120% 120% at 100% 0%, #1f2937 0%, #0d1117 52%, #020617 100%),
+		linear-gradient(140deg, #0b1220 0%, #0d1117 100%);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+}
+
+.tiptap {
+	font-family: var(--font-sans);
+}
+
+.ProseMirror {
+	min-height: 280px;
+	outline: none;
+	line-height: 1.75;
+	color: #111827;
+}
+
+.dark .ProseMirror {
+	color: #e5e7eb;
+}
+
+.ProseMirror > * + * {
+	margin-top: 0.9rem;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3 {
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	margin-top: 1.5rem;
+	margin-bottom: 0.4rem;
+}
+
+.ProseMirror h1 {
+	font-size: 2rem;
+	font-weight: 700;
+}
+
+.ProseMirror h2 {
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+.ProseMirror h3 {
+	font-size: 1.2rem;
+	font-weight: 600;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+	padding-left: 1.4rem;
+}
+
+.ProseMirror ul {
+	list-style: disc;
+}
+
+.ProseMirror ol {
+	list-style: decimal;
+}
+
+.ProseMirror blockquote {
+	margin: 1rem 0;
+	padding-left: 1rem;
+	border-left: 3px solid #64748b;
+	font-style: italic;
+	color: #334155;
+}
+
+.dark .ProseMirror blockquote {
+	color: #cbd5e1;
+	border-left-color: #94a3b8;
+}
+
+.ProseMirror pre {
+	font-family: var(--font-mono);
+	font-size: 0.9rem;
+	background: #111827;
+	color: #e5e7eb;
+	padding: 0.85rem 1rem;
+	border-radius: 0.5rem;
+	overflow-x: auto;
+}
+
+.ProseMirror code {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+	background: #e2e8f0;
+	padding: 0.1rem 0.35rem;
+	border-radius: 0.25rem;
+}
+
+.dark .ProseMirror code {
+	background: #1f2937;
+}
+
+.ProseMirror pre code {
+	background: transparent;
+	padding: 0;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+	content: attr(data-placeholder);
+	float: left;
+	color: #94a3b8;
+	pointer-events: none;
+	height: 0;
+}
+
+.ProseMirror hr {
+	border: 0;
+	border-top: 1px solid #cbd5e1;
+	margin: 1.25rem 0;
+}
+
+.dark .ProseMirror hr {
+	border-top-color: #334155;
+}
